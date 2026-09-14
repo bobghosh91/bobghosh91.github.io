@@ -1,14 +1,25 @@
-"Debt Snowball vs Debt Avalanche: Which Works Better for Indians?"
-"What is the Diderot Effect and How It's Draining Your Wallet"
-"Rule of 72 Explained: How to Double Your Money in India"
-"CIBIL Score 750+: A Step-by-Step Guide for Indians"
-"How to Set Up Your First SIP in India (Complete Beginner Guide)"
-How Much Emergency Fund Do You Actually Need Living in Kolkata?
-Best SIPs for beginners in India
+My top 10 topics for you specifically
 
-Phase 5: The Growth Strategy (Topic Clusters)
-Once the big "Pillar" post is live, you build authority by writing smaller pieces.
+If I were planning your next 10 articles, I'd do these:
 
-Write "Spoke" Articles: Draft smaller, 1,000-word deep dives into specific topics you mentioned in the main guide (like a dedicated post on Active Mutual Funds or Emergency Funds).
+1. Mutual Fund Nomination vs Will in India: Which One Controls Your Investments?
 
-Link Them Together: Link those new spoke articles back to the main Financial Literacy guide, and vice versa.
+2. "Why your Groww/Zerodha mutual fund portfolio might be overlapping (And how to fix it)
+
+3. What Happens to Mutual Funds When the Nominee Is a Minor?
+
+4. How to Consolidate 10+ Mutual Fund Folios Into a Simpler Portfolio
+
+5. How to Find Overlap Between Mutual Funds in Your Portfolio
+
+6. When Should You Stop an SIP? 7 Situations Where Continuing May Be Wrong
+
+7. What Happens to Indian Mutual Funds When You Become an NRI?
+
+8. How to Transfer Mutual Funds After the Death of an Investor
+
+9. Should You Sell a Mutual Fund Because Its Returns Are Poor?
+
+10. What Should a Spouse Know About the Family's Investments?
+
+Notice that none of these requires you to compete directly for "best mutua

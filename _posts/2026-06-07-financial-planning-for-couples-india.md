@@ -2,7 +2,7 @@
 title: "Financial Planning for Couples in India: The Complete Guide"
 date: 2026-06-07
 last_modified_at: 2026-08-07
-categories: [personal-finance, investing]
+categories: [Personal Finance, Financial planning]
 author: bob
 image:
   path: /assets/images/posts/couples-financial-planning.webp

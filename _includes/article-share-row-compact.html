@@ -1,0 +1,275 @@
+<!-- Compact Share Row (place directly below title/byline, above article body) -->
+<div class="flex items-center gap-1.5 mb-6" role="group" aria-label="Share this article">
+
+  <!-- WhatsApp -->
+  <a
+    id="share-whatsapp-top"
+    href="#"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Share on WhatsApp"
+    class="inline-flex items-center justify-center w-8 h-8 rounded-full text-gray-400 hover:text-green-500 dark:text-gray-500 dark:hover:text-green-400 transition-colors"
+  >
+    <i data-feather="message-circle" class="w-4 h-4"></i>
+  </a>
+
+  <!-- LinkedIn -->
+
+  <!-- Facebook -->
+  <a
+    id="share-facebook-top"
+    href="#"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Share on Facebook"
+    class="inline-flex items-center justify-center w-8 h-8 rounded-full text-gray-400 hover:text-blue-500 dark:text-gray-500 dark:hover:text-blue-400 transition-colors"
+  >
+    <i data-feather="facebook" class="w-4 h-4"></i>
+  </a>
+
+  <!-- X -->
+  <a
+    id="share-x-top"
+    href="#"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Share on X"
+    class="inline-flex items-center justify-center w-8 h-8 rounded-full text-gray-400 hover:text-black dark:text-gray-500 dark:hover:text-white transition-colors"
+  >
+    <span class="text-xs font-semibold">𝕏</span>
+  </a>
+
+  <!-- Copy Link -->
+  <button
+    type="button"
+    id="copy-article-link-top"
+    aria-label="Copy article link"
+    class="inline-flex items-center justify-center w-8 h-8 rounded-full text-gray-400 hover:text-gray-700 dark:text-gray-500 dark:hover:text-gray-300 transition-colors"
+  >
+    <i data-feather="link" class="w-4 h-4"></i>
+  </button>
+
+  <!-- Native Share (mobile-first, hidden if unsupported) -->
+  <button
+    type="button"
+    id="native-share-button-top"
+    aria-label="Share article"
+    class="hidden items-center justify-center w-8 h-8 rounded-full text-gray-400 hover:text-emerald-600 dark:text-gray-500 dark:hover:text-emerald-400 transition-colors"
+  >
+    <i data-feather="share-2" class="w-4 h-4"></i>
+  </button>
+
+</div>
+
+<!-- Copy confirmation -->
+<p
+  id="copy-success-message-top"
+  role="status"
+  aria-live="polite"
+  class="hidden -mt-4 mb-4 text-xs text-emerald-600 dark:text-emerald-400"
+>
+  Article link copied!
+</p>
+
+
+<script>
+(function () {
+
+  function initCompactShareRow() {
+
+    const canonicalTag = document.querySelector('link[rel="canonical"]');
+    const articleUrl = (canonicalTag && canonicalTag.href) || window.location.href;
+    const articleTitle = document.title;
+
+    // Opens share links in a small centered popup instead of a full tab.
+    // NOTE: Facebook and LinkedIn ignore title/quote/summary params in
+    // the URL — what they show in the preview comes from your page's
+    // Open Graph <meta> tags (og:title, og:description, og:image,
+    // og:url), set dynamically per article in your page <head>.
+    function openSharePopup(event, url) {
+      event.preventDefault();
+      const width = 580;
+      const height = 470;
+      const left = (window.screen.width - width) / 2;
+      const top = (window.screen.height - height) / 2;
+      const popup = window.open(
+        url,
+        "share-popup",
+        "width=" + width + ",height=" + height +
+        ",left=" + left + ",top=" + top +
+        ",noopener,noreferrer,resizable=yes,scrollbars=yes"
+      );
+      if (!popup) {
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
+    }
+
+    /*
+     * WhatsApp
+     */
+    const whatsappButton = document.getElementById("share-whatsapp-top");
+
+    if (whatsappButton) {
+      const whatsappText =
+        articleTitle + "\n\n" +
+        "Read the full article:\n" +
+        articleUrl;
+
+      whatsappButton.href =
+        "https://wa.me/?text=" + encodeURIComponent(whatsappText);
+    }
+
+
+    /*
+     * LinkedIn
+     */
+    const linkedinButton = document.getElementById("share-linkedin-top");
+
+    if (linkedinButton) {
+      const linkedinUrl =
+        "https://www.linkedin.com/sharing/share-offsite/?url=" +
+        encodeURIComponent(articleUrl);
+      linkedinButton.href = linkedinUrl;
+      linkedinButton.addEventListener("click", function (event) {
+        openSharePopup(event, linkedinUrl);
+      });
+    }
+
+
+    /*
+     * Facebook
+     */
+    const facebookButton = document.getElementById("share-facebook-top");
+
+    if (facebookButton) {
+      const facebookUrl =
+        "https://www.facebook.com/sharer/sharer.php?u=" +
+        encodeURIComponent(articleUrl);
+      facebookButton.href = facebookUrl;
+      facebookButton.addEventListener("click", function (event) {
+        openSharePopup(event, facebookUrl);
+      });
+    }
+
+
+    /*
+     * X / Twitter
+     */
+    const xButton = document.getElementById("share-x-top");
+
+    if (xButton) {
+      const xUrl =
+        "https://twitter.com/intent/tweet?text=" +
+        encodeURIComponent(articleTitle) +
+        "&url=" + encodeURIComponent(articleUrl);
+      xButton.href = xUrl;
+      xButton.addEventListener("click", function (event) {
+        openSharePopup(event, xUrl);
+      });
+    }
+
+
+    /*
+     * Copy Link
+     */
+    const copyButton = document.getElementById("copy-article-link-top");
+    const copyMessage = document.getElementById("copy-success-message-top");
+
+    function showCopyMessage(text) {
+      if (!copyMessage) return;
+      copyMessage.textContent = text;
+      copyMessage.classList.remove("hidden");
+      setTimeout(function () {
+        copyMessage.classList.add("hidden");
+      }, 2500);
+    }
+
+    if (copyButton) {
+
+      copyButton.addEventListener("click", async function () {
+
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(articleUrl);
+            showCopyMessage("Article link copied!");
+            return;
+          } catch (error) {
+            console.error("Clipboard API failed, falling back:", error);
+          }
+        }
+
+        try {
+          const tempInput = document.createElement("textarea");
+          tempInput.value = articleUrl;
+          tempInput.style.position = "fixed";
+          tempInput.style.opacity = "0";
+          document.body.appendChild(tempInput);
+          tempInput.focus();
+          tempInput.select();
+          document.execCommand("copy");
+          document.body.removeChild(tempInput);
+          showCopyMessage("Article link copied!");
+        } catch (error) {
+          console.error("Unable to copy article URL:", error);
+          showCopyMessage("Couldn't copy automatically — link: " + articleUrl);
+        }
+
+      });
+
+    }
+
+
+    /*
+     * Native Share
+     */
+    const nativeShareButton = document.getElementById("native-share-button-top");
+
+    if (nativeShareButton) {
+
+      if (navigator.share) {
+
+        nativeShareButton.classList.remove("hidden");
+        nativeShareButton.classList.add("inline-flex");
+
+        nativeShareButton.addEventListener("click", async function () {
+
+          try {
+
+            await navigator.share({
+              title: articleTitle,
+              text: "Read this article from Earthen Capital",
+              url: articleUrl
+            });
+
+          } catch (error) {
+
+            if (error.name !== "AbortError") {
+              console.error("Native sharing failed:", error);
+            }
+
+          }
+
+        });
+
+      }
+
+    }
+
+
+    /*
+     * Feather Icons
+     */
+    if (typeof feather !== "undefined") {
+      feather.replace();
+    }
+
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initCompactShareRow);
+  } else {
+    initCompactShareRow();
+  }
+
+})();
+</script>

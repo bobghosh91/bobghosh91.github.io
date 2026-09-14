@@ -4,60 +4,69 @@ layout: default
 
 <style>
   .blog-post-container {
-    transition: background-color 0.3s ease, color 0.3s ease;
-  }
-
-  /* ── Light mode (default) ── */
-  .blog-post-container {
-    background-color: #ffffff;
-    color: #1a1a1a;
-  }
-
-  /* ── Dark mode ── */
-  .blog-post-container.dark-mode {
     background-color: #18181b;
     color: #e2e8f0;
   }
 
-  .blog-post-container.dark-mode h1 {
+  .blog-post-container h1 {
     color: #f1f5f9;
   }
 
-  .blog-post-container.dark-mode .author-name {
+  .blog-post-container .author-name {
     color: #f1f5f9;
   }
 
-  .blog-post-container.dark-mode .meta-text {
+  .blog-post-container .author-name a {
+    color: #f1f5f9;
+  }
+
+  .blog-post-container .meta-text {
     color: #71717a;
   }
 
-  .blog-post-container.dark-mode .prose {
+  .blog-post-container nav[aria-label="Breadcrumb"] ol {
+    color: #71717a;
+  }
+
+  .blog-post-container nav[aria-label="Breadcrumb"] a {
+    color: #a1a1aa;
+  }
+
+  .blog-post-container nav[aria-label="Breadcrumb"] a:hover {
+    color: #e2e8f0;
+  }
+
+  .blog-post-container nav[aria-label="Breadcrumb"] li.text-gray-600 {
+    color: #d4d4d8;
+  }
+
+  .blog-post-container .prose {
     color: #e2e8f0;
     line-height: 1.85;
   }
 
-  .blog-post-container.dark-mode .prose h1,
-  .blog-post-container.dark-mode .prose h2,
-  .blog-post-container.dark-mode .prose h3,
-  .blog-post-container.dark-mode .prose h4,
-  .blog-post-container.dark-mode .prose h5,
-  .blog-post-container.dark-mode .prose h6 {
+  .blog-post-container .prose h1,
+  .blog-post-container .prose h2,
+  .blog-post-container .prose h3,
+  .blog-post-container .prose h4,
+  .blog-post-container .prose h5,
+  .blog-post-container .prose h6 {
     color: #f1f5f9;
   }
 
-  .blog-post-container.dark-mode .prose strong {
+  .blog-post-container .prose strong {
     color: #f1f5f9;
   }
 
-  .blog-post-container.dark-mode .prose a {
+  .blog-post-container .prose a {
     color: #7dd3fc;
   }
 
-  .blog-post-container.dark-mode .prose a:hover {
+  .blog-post-container .prose a:hover {
     color: #bae6fd;
   }
 
-  .blog-post-container.dark-mode .prose code {
+  .blog-post-container .prose code {
     background-color: #27272a;
     color: #d4d4d8;
     padding: 2px 5px;
@@ -65,64 +74,52 @@ layout: default
     font-size: 0.875em;
   }
 
-  .blog-post-container.dark-mode .prose pre {
+  .blog-post-container .prose pre {
     background-color: #27272a;
     border: 1px solid #3f3f46;
     border-radius: 8px;
     padding: 1.25rem;
   }
 
-  .blog-post-container.dark-mode .prose blockquote {
+  .blog-post-container .prose blockquote {
     color: #a1a1aa;
     border-left-color: #52525b;
   }
 
-  .blog-post-container.dark-mode .prose hr {
+  .blog-post-container .prose hr {
     border-color: #3f3f46;
   }
 
   /* ── FAQ styles ── */
   .faq-section {
     margin-top: 3rem;
-    border-top: 1px solid #e5e7eb;
+    border-top: 1px solid #3f3f46;
     padding-top: 2rem;
-  }
-
-  .blog-post-container.dark-mode .faq-section {
-    border-top-color: #3f3f46;
   }
 
   .faq-section h2 {
     font-size: 1.5rem;
     font-weight: 700;
-    color: #111827;
+    color: #f1f5f9;
     margin-bottom: 1.25rem;
   }
 
-  .blog-post-container.dark-mode .faq-section h2 {
-    color: #f1f5f9;
-  }
-
   .faq-item {
-    border: 1px solid #e5e7eb;
+    border: 1px solid #3f3f46;
     border-radius: 8px;
     margin-bottom: 0.75rem;
     overflow: hidden;
   }
 
-  .blog-post-container.dark-mode .faq-item {
-    border-color: #3f3f46;
-  }
-
   .faq-question {
     width: 100%;
     text-align: left;
-    background: #f9fafb;
+    background: #27272a;
     border: none;
     padding: 1rem 1.25rem;
     font-size: 0.95rem;
     font-weight: 600;
-    color: #111827;
+    color: #f1f5f9;
     cursor: pointer;
     display: flex;
     justify-content: space-between;
@@ -132,15 +129,6 @@ layout: default
   }
 
   .faq-question:hover {
-    background: #f3f4f6;
-  }
-
-  .blog-post-container.dark-mode .faq-question {
-    background: #27272a;
-    color: #f1f5f9;
-  }
-
-  .blog-post-container.dark-mode .faq-question:hover {
     background: #3f3f46;
   }
 
@@ -152,12 +140,8 @@ layout: default
     align-items: center;
     justify-content: center;
     font-size: 1.1rem;
-    color: #6b7280;
-    transition: transform 0.2s ease;
-  }
-
-  .blog-post-container.dark-mode .faq-icon {
     color: #9ca3af;
+    transition: transform 0.2s ease;
   }
 
   .faq-item.open .faq-icon {
@@ -169,15 +153,9 @@ layout: default
     padding: 1rem 1.25rem;
     font-size: 0.9rem;
     line-height: 1.75;
-    color: #374151;
-    background: #ffffff;
-    border-top: 1px solid #e5e7eb;
-  }
-
-  .blog-post-container.dark-mode .faq-answer {
     background: #18181b;
     color: #d1d5db;
-    border-top-color: #3f3f46;
+    border-top: 1px solid #3f3f46;
   }
 
   .faq-item.open .faq-answer {
@@ -187,34 +165,22 @@ layout: default
   /* ── How-To styles ── */
   .howto-section {
     margin-top: 3rem;
-    border-top: 1px solid #e5e7eb;
+    border-top: 1px solid #3f3f46;
     padding-top: 2rem;
-  }
-
-  .blog-post-container.dark-mode .howto-section {
-    border-top-color: #3f3f46;
   }
 
   .howto-section h2 {
     font-size: 1.5rem;
     font-weight: 700;
-    color: #111827;
-    margin-bottom: 0.5rem;
-  }
-
-  .blog-post-container.dark-mode .howto-section h2 {
     color: #f1f5f9;
+    margin-bottom: 0.5rem;
   }
 
   .howto-description {
     font-size: 0.9rem;
-    color: #6b7280;
+    color: #9ca3af;
     margin-bottom: 1.5rem;
     line-height: 1.6;
-  }
-
-  .blog-post-container.dark-mode .howto-description {
-    color: #9ca3af;
   }
 
   .howto-steps {
@@ -247,7 +213,7 @@ layout: default
   .howto-step-content {
     flex: 1;
     padding-bottom: 1rem;
-    border-bottom: 1px solid #f3f4f6;
+    border-bottom: 1px solid #27272a;
   }
 
   .howto-step:last-child .howto-step-content {
@@ -255,29 +221,17 @@ layout: default
     padding-bottom: 0;
   }
 
-  .blog-post-container.dark-mode .howto-step-content {
-    border-bottom-color: #27272a;
-  }
-
   .howto-step-name {
     font-size: 0.95rem;
     font-weight: 600;
-    color: #111827;
-    margin-bottom: 0.25rem;
-  }
-
-  .blog-post-container.dark-mode .howto-step-name {
     color: #f1f5f9;
+    margin-bottom: 0.25rem;
   }
 
   .howto-step-text {
     font-size: 0.875rem;
-    color: #4b5563;
-    line-height: 1.65;
-  }
-
-  .blog-post-container.dark-mode .howto-step-text {
     color: #9ca3af;
+    line-height: 1.65;
   }
 </style>
 
@@ -286,16 +240,16 @@ layout: default
 
     <!-- Breadcrumb -->
     <nav aria-label="Breadcrumb" class="mb-6">
-      <ol class="flex items-center gap-2 text-sm text-gray-400">
+      <ol class="flex items-center gap-2 text-sm">
         <li>
-          <a href="/" class="hover:text-gray-600 transition-colors">Home</a>
+          <a href="/" class="transition-colors">Home</a>
         </li>
-        <li class="text-gray-300">/</li>
+        <li>/</li>
         <li>
-          <a href="/blog/" class="hover:text-gray-600 transition-colors">Investor Education</a>
+          <a href="/blog/" class="transition-colors">Investor Education</a>
         </li>
-        <li class="text-gray-300">/</li>
-        <li class="text-gray-600 truncate max-w-xs">{{ page.title }}</li>
+        <li>/</li>
+        <li class="truncate max-w-xs">{{ page.title }}</li>
       </ol>
     </nav>
 
@@ -310,7 +264,7 @@ layout: default
     {% endif %}
 
     <!-- Post Title -->
-    <h1 class="text-3xl font-bold text-gray-900 mb-4">{{ page.title }}</h1>
+    <h1 class="text-3xl font-bold mb-4">{{ page.title }}</h1>
 
     <!-- Author & Meta -->
     {% if page.author %}
@@ -322,19 +276,22 @@ layout: default
           alt="{% if author %}{{ author.name }}{% else %}{{ page.author }}{% endif %}"
           loading="lazy">
         <div class="ml-3">
-          <p class="text-sm font-medium text-gray-900 author-name">
+          <p class="text-sm font-medium author-name">
             {% if author %}
               <a href="{{ author.url }}" class="hover:underline">{{ author.name }}</a>
             {% else %}
               {{ page.author }}
             {% endif %}
           </p>
-          <p class="text-sm text-gray-500 meta-text">
+          <p class="text-sm meta-text">
             {{ page.date | date: "%B %d, %Y" }} · {{ page.read_time | default: "5 min read" }}
           </p>
         </div>
       </div>
     {% endif %}
+
+    <!-- Share Article compact icon-->
+    {% include article-share-row-compact.html %}
 
     <!-- Post Content -->
     <div class="prose max-w-none">
@@ -379,29 +336,14 @@ layout: default
     </div>
     {% endif %}
 
+    <!-- Share Article: outside the FAQ conditional so it always renders -->
+    {% include share-buttons.html %}
+
   </article>
 </div>
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-  const blogContainer = document.getElementById('blogContainer');
-  const storageKey    = 'blog-theme-preference';
-
-  // ── Apply saved theme on load ──
-  const savedTheme = localStorage.getItem(storageKey);
-  if (savedTheme === 'light') {
-    blogContainer.classList.remove('dark-mode');
-  } else {
-    blogContainer.classList.add('dark-mode');
-  }
-
-  // ── Sync with OS preference (only when user has no saved choice) ──
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
-    if (!localStorage.getItem(storageKey)) {
-      blogContainer.classList.toggle('dark-mode', e.matches);
-    }
-  });
-
   // ── FAQ accordion ──
   document.querySelectorAll('.faq-question').forEach(function (btn) {
     btn.addEventListener('click', function () {
