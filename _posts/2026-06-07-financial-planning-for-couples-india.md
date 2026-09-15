@@ -10,6 +10,8 @@ image:
 description: "A practical guide to financial planning for couples in India — budgeting, joint accounts, tax tips, and investment plans for newlyweds and married couples."
 read_time: 9 min read
 layout: post
+featured: true
+featured_order: 1
 faqs:
   - q: "How should couples in India start managing money after marriage?"
     a: "Start by having an open conversation about income, existing debts, and spending habits. Then list your shared and individual goals, build an emergency fund, get insured, and start investing consistently, ideally through SIPs, while reviewing the plan at least once a year."

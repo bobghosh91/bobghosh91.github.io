@@ -9,7 +9,7 @@ image:
 description: "Learn how to start SIP in India step by step — from KYC documents to picking the right fund. A no-jargon guide for first-time investors."
 read_time: "10 min read"
 layout: post
-featured: true
+featured: false
 featured_order: 1
 
 faqs:
