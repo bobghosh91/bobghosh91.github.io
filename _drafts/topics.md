@@ -2,8 +2,6 @@ My top 10 topics for you specifically
 
 If I were planning your next 10 articles, I'd do these:
 
-1. Mutual Fund Nomination vs Will in India: Which One Controls Your Investments?
-
 2. "Why your Groww/Zerodha mutual fund portfolio might be overlapping (And how to fix it)
 
 3. What Happens to Mutual Funds When the Nominee Is a Minor?

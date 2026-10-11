@@ -3,7 +3,8 @@
     "build:css": "tailwindcss -i ./assets/css/input.css -o ./assets/css/style.css",
     "watch:css": "tailwindcss -i ./assets/css/input.css -o ./assets/css/style.css --watch",
     "dev": "npm run watch:css & bundle exec jekyll serve --livereload",
-    "serve": "bundle exec jekyll serve --livereload"
+    "serve": "bundle exec jekyll serve --livereload",
+    "serveAll": "bundle exec jekyll serve --host 0.0.0.0 --port 4000"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.2.2",
