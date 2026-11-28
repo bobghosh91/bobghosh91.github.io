@@ -4,8 +4,6 @@ If I were planning your next 10 articles, I'd do these:
 
 2. "Why your Groww/Zerodha mutual fund portfolio might be overlapping (And how to fix it)
 
-3. What Happens to Mutual Funds When the Nominee Is a Minor?
-
 4. How to Consolidate 10+ Mutual Fund Folios Into a Simpler Portfolio
 
 5. How to Find Overlap Between Mutual Funds in Your Portfolio
