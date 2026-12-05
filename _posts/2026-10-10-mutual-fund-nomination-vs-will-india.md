@@ -157,6 +157,22 @@ howto:
       </table>
     </div>
   </section>
+  <aside aria-label="Related guide" class="mt-6 p-5 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-xl shadow-sm">
+    <div class="flex items-start">
+      <div class="flex-shrink-0 mt-1">
+        <i data-feather="arrow-right-circle" class="h-5 w-5 text-blue-600 dark:text-blue-400"></i>
+      </div>
+      <div class="ml-3">
+        <p class="font-bold text-blue-900 dark:text-blue-100 mb-1">Nominating a child who is under 18?</p>
+        <p class="text-sm text-blue-800 dark:text-blue-200 mb-2">
+          Naming a minor as a mutual fund nominee comes with extra rules around appointing a guardian, handling transmission claims, taxation, and updating the folio at age 18.
+        </p>
+        <a href="/posts/what-happens-when-mutual-fund-nominee-is-minor" class="inline-flex items-center text-sm font-bold text-blue-700 dark:text-blue-300 hover:text-blue-900 dark:hover:text-blue-100 hover:underline transition-colors">
+          Read: Mutual Fund Nominee Is a Minor? Rules, Claim &amp; Tax &rarr;
+        </a>
+      </div>
+    </div>
+  </aside>
 
   <section class="mb-8">
     <h2 class="text-2xl font-bold text-gray-900 mt-8 mb-3">Does a Will override nomination in mutual funds? An example</h2>
